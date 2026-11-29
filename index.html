@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Week: Mon–Fri strength split, core and meals</title>
+<style>
+:root{--bg:#eef1f4;--sf:#fff;--ink:#1b2430;--mute:#5d6b7a;--ac:#1f6f8b;--ok:#2e8b57;--ln:#d5dbe1;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12171d;--sf:#1b222b;--ink:#e8edf2;--mute:#93a1b0;--ac:#5cb6d4;--ok:#5fbf8a;--ln:#2b3541;--on:#0d1217;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12171d;--sf:#1b222b;--ink:#e8edf2;--mute:#93a1b0;--ac:#5cb6d4;--ok:#5fbf8a;--ln:#2b3541;--on:#0d1217;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 8px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+h1{margin:0;font:800 30px/1 "Avenir Next Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:.01em}
+h2{margin:20px 0 8px;font:700 24px/1.1 "Avenir Next Condensed","Arial Narrow",sans-serif}
+h3{margin:0;font-size:16px;font-weight:650}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.ghost{background:none;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:4px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:4px;margin:8px 0}
+.tabs button{flex:1;border:0;background:none;padding:10px;border-radius:9px;font-weight:650;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--ac);color:var(--on)}
+#days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0}
+#days button{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:8px 0;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;min-width:0}
+#days small{font-weight:500;font-size:11px;color:var(--mute)}
+#days button[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
+#days .today small::after{content:" •"}
+.bar{height:8px;background:var(--ln);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .25s}
+.note{color:var(--mute);margin:6px 0 12px;font-size:14px}
+.ex,.meal{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:10px 0}
+.exh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.exh span{font-weight:700;color:var(--ac);white-space:nowrap}
+.sets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.set{width:44px;height:44px;border-radius:50%;border:2px solid var(--ln);background:none;font-weight:700}
+.set[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.kg{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--mute)}
+.kg input{width:76px;height:44px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;text-align:right}
+.seg{display:flex;gap:4px;margin:6px 0 12px}
+.seg button{flex:1;border:1px solid var(--ln);background:var(--sf);border-radius:9px;padding:9px;font-weight:600}
+.seg button[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
+.meal{display:grid;grid-template-columns:28px 1fr;gap:4px 12px;width:100%;text-align:left}
+.meal .chk{width:28px;height:28px;border-radius:8px;border:2px solid var(--ln);display:grid;place-items:center;font-weight:800;color:var(--on);grid-row:span 2}
+.meal[aria-pressed=true] .chk{background:var(--ok);border-color:var(--ok)}
+.meal[aria-pressed=true] .md{text-decoration:line-through;color:var(--mute)}
+.meal .t{font-weight:700;font-size:14px;color:var(--ac)}
+.meal .m{font-size:13px;color:var(--mute)}
+.meal.opt{border-style:dashed}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+.tot b{font-size:20px}
+.tot div{font-size:13px;color:var(--mute)}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin:16px 0}
+summary{font-weight:650;cursor:pointer}
+details ul{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
+#timer{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+#timer .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px}
+#tt{font:700 28px/1 "Avenir Next Condensed","Arial Narrow",sans-serif;flex:1}
+#timer button{border:1px solid currentColor;background:none;border-radius:8px;padding:8px 12px;color:inherit}
+footer{font-size:12px;color:var(--mute);margin:20px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Iron Week</h1><button class="ghost" id="theme">Theme</button></header>
+<div class="tabs" role="tablist"><button role="tab" data-tab="train">Train</button><button role="tab" data-tab="eat">Eat</button></div>
+<div id="days"></div>
+<main id="main"></main>
+<footer>Ticks reset every Monday. Weights are saved in this browser only. <button class="ghost" id="reset">Clear this week</button></footer>
+</div>
+<div id="timer" hidden><div class="in"><span>Rest</span><span id="tt">0:00</span><button data-t="30">+30 s</button><button data-t="x">Skip</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const W={
+Mon:{t:"Push",x:[["Bench press","4×5",4,150],["Overhead press","3×6",3,120],["Incline DB press","3×8",3,90],["Lateral raise","3×12",3,60],["Triceps pushdown","3×10",3,60]],c:[["Plank","3×45 s",3,45,0],["Pallof press","3×10 each side",3,45]]},
+Tue:{t:"Pull",x:[["Weighted or assisted pull-up","5×3–5",5,150],["Barbell row","4×6",4,120],["Chest-supported row","3×8",3,90],["Face pull","3×15",3,60],["Biceps curl","3×10",3,60]],c:[["Dead bug","3×10 each side",3,45,0],["Side plank","3×30 s each side",3,45,0]]},
+Wed:{t:"Legs",x:[["Squat","4×5",4,180],["Leg press","3×10",3,90],["Leg curl","3×10",3,60],["Leg extension","2×12",2,60],["Calf raise","4×12",4,60]],c:[["Ab wheel rollout","3×8",3,60,0],["Suitcase carry","3×30 m each side",3,60]]},
+Thu:{t:"Upper",x:[["Incline bench","3×8",3,120],["Strict pull-up (stop 1 rep short)","4×max",4,150],["Seated DB press","3×10",3,90],["Cable row","3×10",3,90],["Lateral raise","3×15",3,60],["Curl and triceps superset","2×12",2,60]],c:[["Hollow body hold","3×20–30 s",3,45,0],["Pallof press","3×10 each side",3,45]]},
+Fri:{t:"Lower",x:[["Deadlift","3×4",3,180],["Bulgarian split squat","3×8",3,120],["Hip thrust","3×10",3,90],["Back extension","3×12",3,60]],c:[["Hanging leg raise","3×10",3,60,0],["Side plank","3×30 s each side",3,45,0]]},
+Sat:{t:"Rest",n:"No training. Walk, sleep well and eat to plan. Strength is built between sessions."},
+Sun:{t:"Rest",n:"No training. Weigh in, review the week’s numbers, and cook rice and curry for Monday and Tuesday."}};
+const D={
+Mon:[["1:00 PM","Chicken curry (300 g raw, pressure cooker), 200 g cooked rice, cabbage thoran",805,76],["4:30 PM","4 boiled eggs, banana, 15 g peanuts, 200 g curd",610,37],["8:45 PM","Chicken stir-fry (200 g raw, frying pan), 2 boiled eggs, 250 g cooked rice, 150 g curd",895,71]],
+Tue:[["1:00 PM","Egg curry (4 eggs), 200 g cooked rice, moong dal (50 g dry)",815,42],["4:30 PM","Oats 50 g cooked in 300 ml milk, banana, 2 boiled eggs, 1 scoop whey",745,55],["8:45 PM","Pan-fried chicken (300 g raw), 200 g cooked rice, 150 g curd",815,79]],
+Wed:[["1:00 PM","Chicken curry (250 g raw), 250 g cooked rice, beans thoran",795,67],["4:30 PM","Egg bhurji (4 eggs), 2 rotis in the frying pan, banana, 200 g curd",765,39],["8:45 PM","Chicken curry (250 g raw), 250 g cooked rice, cucumber salad",735,65]],
+Thu:[["1:00 PM","Chicken curry (300 g raw), 200 g cooked rice, beans thoran",805,76],["4:30 PM","Oats 50 g cooked in 300 ml milk, banana, 2 boiled eggs, 1 scoop whey",745,55],["8:45 PM","Egg bhurji (6 eggs), 200 g cooked rice, 150 g curd",840,49]],
+Fri:[["1:00 PM","Chicken curry (250 g raw), 250 g cooked rice, moong dal (50 g dry)",890,77],["4:30 PM","4 boiled eggs, banana, 15 g peanuts, 200 g curd",610,37],["8:45 PM","Chicken curry (250 g raw), 250 g cooked rice, 150 g curd",805,70]],
+Sat:[["1:00 PM","Chicken curry (250 g raw), 150 g cooked rice, thoran",665,64],["4:30 PM","3 boiled eggs, 200 g curd, banana, 15 g peanuts, 1 scoop whey",655,55],["8:45 PM","Pan-fried chicken (250 g raw), 200 g cooked rice, thoran",730,65]],
+Sun:[["1:00 PM","Chicken pulao (250 g chicken, 200 g rice, pressure cooker), 150 g curd raita",790,68],["4:30 PM","Curd 200 g, banana, 3 boiled eggs, 1 scoop whey",570,51],["8:45 PM","Egg curry (4 eggs), 1 roti, 200 g curd, 1 scoop whey in water",720,59]]};
+const OPT=[["Optional","1 extra scoop whey in water",120,24],["Optional","100 g extra chicken breast",150,23]];
+const GOAL_P=180;
+const REST=120;
+
+const KEY="ironweek.v1";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S=Object.assign({done:{},w:{},eaten:{},wk:"",theme:""},S);
+const mondayKey=()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+if(S.wk!==mondayKey()){S.done={};S.eaten={};S.wk=mondayKey()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+
+const today=DAYS[(new Date().getDay()+6)%7];
+let tab="train",day=today;
+
+let CT;
+function row([n,rx,sets,rest,kg]){
+  let b="";
+  for(let i=0;i<sets;i++){const k=day+"|"+n+"|"+i;CT.t++;if(S.done[k])CT.d++;
+    b+=`<button class="set" data-set="${k}" data-rest="${REST}" aria-pressed="${!!S.done[k]}" aria-label="${n}, set ${i+1}">${i+1}</button>`}
+  const w=kg===0?"":`<label class="kg"><input inputmode="decimal" data-w="${n}" value="${S.w[n]||""}" placeholder="0" aria-label="${n} weight in kg"> kg</label>`;
+  return `<section class="ex"><div class="exh"><h3>${n}</h3><span>${rx}</span></div><div class="sets">${b}${w}</div></section>`;
+}
+function train(){
+  const w=W[day];
+  if(!w.x)return `<h2>Rest day</h2><p class="note">${w.n}</p>`;
+  CT={t:0,d:0};
+  const main=w.x.map(row).join(""),core=(w.c||[]).map(row).join("");
+  return `<h2>${w.t}</h2><div class="bar"><i style="width:${CT.d/CT.t*100}%"></i></div><p class="note">${CT.d} of ${CT.t} sets done. ${w.n||"Tap a set to log it and start the rest timer."}</p>${main}${core?`<h2>Core</h2><p class="note">Add 5 seconds to holds each week, or add load to Pallof press and carries.</p>${core}`:""}`;
+}
+
+function eat(){
+  const items=D[day].map((x,i)=>({t:x[0],d:x[1],k:x[2],p:x[3],id:day+"|"+i,o:0}));
+  OPT.forEach((x,i)=>items.push({t:x[0],d:x[1],k:x[2],p:x[3],id:day+"|o"+i,o:1}));
+  let pk=0,pp=0,ek=0,ep=0;
+  items.forEach(m=>{if(!m.o){pk+=m.k;pp+=m.p}if(S.eaten[m.id]){ek+=m.k;ep+=m.p}});
+  const cards=items.map(m=>`<button class="meal${m.o?" opt":""}" data-eat="${m.id}" aria-pressed="${!!S.eaten[m.id]}"><span class="chk">${S.eaten[m.id]?"✓":""}</span><span class="t">${m.t}</span><span class="md">${m.d}</span><span></span><span class="m">${m.k} kcal · ${m.p} g protein</span></button>`).join("");
+  return `<h2>Cutting at 91 kg</h2><p class="note">Targets: about 2,350 kcal on training days and 2,050 on rest days, protein 180 g, fat about 70 g. That is roughly 500 kcal under maintenance, which should drop about 0.5 kg a week. If your weekly average weight has not fallen after 2 weeks, take 100 g cooked rice out of dinner on training days (about 130 kcal).</p>
+  <div class="tot"><div><b>${ek}</b> of ${pk} kcal eaten<div class="bar"><i style="width:${Math.min(100,ek/pk*100)}%"></i></div></div><div><b>${ep}</b> of ${GOAL_P} g protein<div class="bar"><i style="width:${Math.min(100,ep/GOAL_P*100)}%"></i></div></div></div>
+  <p class="note">Planned meals give ${pp} g protein. The dashed items close the gap to ${GOAL_P} g. Eating window is 1 PM to 9 PM, so train at 7 PM and eat dinner right after.</p>${cards}
+  <details><summary>Weekly shopping list (approximate)</summary><ul><li>Chicken breast 2.7 kg, eggs 40, whey about 150 g (5 scoops)</li><li>Rice 1 kg dry, atta 200 g, oats 100 g</li><li>Curd 2 kg, milk 600 ml, moong dal 100 g, peanuts 50 g</li><li>Bananas 7, cabbage, beans, cucumber, onion, tomato, curry leaves</li></ul></details>`;
+}
+
+function render(){
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab));
+  $("#days").innerHTML=DAYS.map(d=>`<button data-day="${d}" aria-pressed="${d===day}" class="${d===today?"today":""}">${d}<small>${tab==="train"?W[d].t:""}</small></button>`).join("");
+  $("#main").innerHTML=tab==="train"?train():eat();
+}
+
+let tm=null,left=0;
+function showT(){const t=$("#timer");t.hidden=false;$("#tt").textContent=left>0?Math.floor(left/60)+":"+String(left%60).padStart(2,"0"):"Go"}
+function startT(s){clearInterval(tm);left=s;showT();tm=setInterval(()=>{left--;if(left<=0){clearInterval(tm);left=0;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}showT()},1000)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const d=b.dataset;
+  if(d.tab){tab=d.tab;render()}
+  else if(d.day){day=d.day;render()}
+  else if(d.set){S.done[d.set]=!S.done[d.set];save();if(S.done[d.set])startT(+d.rest);render()}
+  else if(d.eat){S.eaten[d.eat]=!S.eaten[d.eat];save();render()}
+  else if(d.mode){S.mode=d.mode;save();render()}
+  else if(d.t){if(d.t==="x"){clearInterval(tm);$("#timer").hidden=true}else startT(left+30)}
+  else if(b.id==="reset"){if(confirm("Clear this week’s ticks? Saved weights stay.")){S.done={};S.eaten={};save();render()}}
+  else if(b.id==="theme"){const dark=getComputedStyle(document.body).colorScheme==="dark";S.theme=dark?"light":"dark";document.documentElement.dataset.theme=S.theme;save()}
+});
+document.addEventListener("input",e=>{const n=e.target.dataset.w;if(n){S.w[n]=e.target.value;save()}});
+render();
+</script>
+</body>
+</html>
